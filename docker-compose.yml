@@ -8,20 +8,9 @@ services:
       DATA_DIR: /data
       BACKUP_DIR: /backups
       PORT: "3000"
+    ports:
+      - "127.0.0.1:3000:3000"
     volumes:
       - ./data:/data
       - ./backups:/backups
       - ./rclone:/home/node/.config/rclone
-    expose: ["3000"]
-  caddy:   # automatic Let's Encrypt certificates, HTTP->HTTPS redirect, TLS 1.2+
-    image: caddy:2
-    restart: unless-stopped
-    env_file: .env
-    ports: ["80:80", "443:443"]
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy_data:/data
-      - caddy_config:/config
-volumes:
-  caddy_data:
-  caddy_config:
